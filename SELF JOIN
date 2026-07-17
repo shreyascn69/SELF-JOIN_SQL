@@ -1,0 +1,44 @@
+CREATE DATABASE CompanyDB;
+USE CompanyDB;
+
+CREATE TABLE Employees (
+    EmpID INT PRIMARY KEY,
+    EmpName VARCHAR(50),
+    ManagerID INT,
+    Department VARCHAR(30)
+);
+
+INSERT INTO Employees VALUES (101,'Rahul',NULL,'HR');
+INSERT INTO Employees VALUES (102,'Priya',101,'HR');
+INSERT INTO Employees VALUES (103,'Amit',101,'Finance');
+INSERT INTO Employees VALUES (104,'Sneha',102,'IT');
+INSERT INTO Employees VALUES (105,'Karan',102,'IT');
+
+SELECT E1.EmpID,
+       E1.EmpName AS Employee,
+       E2.EmpName AS Manager
+FROM Employees E1
+SELF JOIN Employees E2
+ON E1.ManagerID = E2.EmpID;
+
+SELECT E1.EmpName,
+       E2.EmpName
+FROM Employees E1
+INNER JOIN Employees E2
+ON E1.ManagerID = E2.EmpID;
+
+SELECT E1.EmpName AS Employee,
+       E1.Department,
+       E2.EmpName AS Manager
+FROM Employees E1
+INNER JOIN Employees E2
+ON E1.ManagerID = E2.EmpID;
+
+SELECT *
+FROM Employees;
+
+SELECT E1.EmpName,
+       E2.EmpName
+FROM Employees E1
+INNER JOIN Employees E2
+ON E1.ManagerID = E2.EmpID;
